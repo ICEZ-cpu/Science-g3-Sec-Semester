@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMPROVE CLASS — Chapter 7: Sorting Animals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 50%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .option-btn {
+            transition: all 0.2s ease;
+        }
+        .option-btn:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.14);
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -6px rgba(15, 118, 110, 0.12);
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col justify-between">
+
+    <!-- Top Header -->
+    <header class="bg-white/95 backdrop-blur border-b border-teal-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-sky-600 text-white flex items-center justify-center font-extrabold text-lg shadow-md">
+                    IC
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-tight">
+                        IMPROVE CLASS
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-medium text-teal-700">
+                        Primary 3 Science • Chapter 7: Sorting Animals
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="flex items-center gap-2">
+                <nav class="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+                    <button id="tab-module" type="button" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-teal-700 shadow-sm">
+                        📖 Study Module
+                    </button>
+                    <button id="tab-quiz" type="button" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900">
+                        📝 Interactive Quiz
+                    </button>
+                </nav>
+
+                <!-- Timer Badge (Shown during active quiz) -->
+                <div id="header-timer" class="hidden items-center gap-1.5 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-xl">
+                    <span class="text-sm">⏱️</span>
+                    <span id="timer-display" class="font-mono font-bold text-xs sm:text-sm text-slate-800">20:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-grow">
+
+        <!-- ======================================================= -->
+        <!-- TAB 1: STUDY MODULE                                     -->
+        <!-- ======================================================= -->
+        <section id="module-view" class="space-y-8 fade-in">
+
+            <!-- Hero Intro -->
+            <div class="bg-gradient-to-br from-teal-600 via-emerald-600 to-sky-600 rounded-3xl p-6 sm:p-10 text-white shadow-xl">
+                <div class="max-w-3xl">
+                    <span class="inline-block bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                        Visual Learning Guide
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold mb-3 tracking-tight">
+                        Chapter 7: Sorting Animals
+                    </h2>
+                    <p class="text-teal-50 text-sm sm:text-base leading-relaxed mb-5">
+                        Scientists <strong>classify</strong> (sort) animals into <strong>6 main groups</strong> based on their <strong>distinguishing features</strong>—features that make one group different from another. Explore the colorful pictures and key facts below before taking the quiz!
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+                        <span class="bg-white/20 px-3 py-1.5 rounded-xl">1. Mammals</span>
+                        <span class="bg-white/20 px-3 py-1.5 rounded-xl">2. Birds</span>
+                        <span class="bg-white/20 px-3 py-1.5 rounded-xl">3. Fish</span>
+                        <span class="bg-white/20 px-3 py-1.5 rounded-xl">4. Reptiles</span>
+                        <span class="bg-white/20 px-3 py-1.5 rounded-xl">5. Amphibians</span>
+                        <span class="bg-white/20 px-3 py-1.5 rounded-xl">6. Insects</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 Animal Group Visual Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                <!-- 1. MAMMALS -->
+                <article class="bg-white rounded-3xl border border-teal-100 shadow-md overflow-hidden card-hover flex flex-col">
+                    <div class="bg-sky-50 border-b border-sky-100 p-4 flex items-center justify-center">
+                        <!-- Custom Inline SVG: Elephant, Whale (Blowhole) & Bat -->
+                        <svg viewBox="0 0 360 150" class="w-full max-w-[340px] h-auto" aria-label="Mammals illustration">
+                            <rect width="360" height="150" rx="16" fill="#e0f2fe"/>
+                            <!-- Water area for whale -->
+                            <path d="M180 95 Q220 85 260 95 T360 95 L360 150 L180 150 Z" fill="#38bdf8" opacity="0.35"/>
+                            <!-- Elephant (Land Mammal) -->
+                            <g transform="translate(15, 25)">
+                                <!-- Legs -->
+                                <rect x="35" y="72" width="16" height="32" rx="6" fill="#64748b"/>
+                                <rect x="75" y="72" width="16" height="32" rx="6" fill="#64748b"/>
+                                <!-- Body -->
+                                <ellipse cx="64" cy="60" rx="40" ry="30" fill="#94a3b8"/>
+                                <!-- Head -->
+                                <circle cx="102" cy="48" r="22" fill="#94a3b8"/>
+                                <!-- Ear -->
+                                <ellipse cx="90" cy="48" rx="13" ry="18" fill="#64748b"/>
+                                <ellipse cx="91" cy="48" rx="8" ry="12" fill="#cbd5e1"/>
+                                <!-- Trunk -->
+                                <path d="M118 52 Q132 62 128 84 Q126 92 119 88 Q121 76 112 62 Z" fill="#94a3b8"/>
+                                <!-- Eye -->
+                                <circle cx="109" cy="43" r="3" fill="#0f172a"/>
+                                <!-- Tusk -->
+                                <path d="M116 58 Q126 62 129 55" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <!-- Tail -->
+                                <path d="M24 55 Q12 65 16 78" stroke="#64748b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            </g>
+                            <!-- Whale (Water Mammal with Blowhole) -->
+                            <g transform="translate(185, 52)">
+                                <!-- Water spout -->
+                                <path d="M62 28 Q56 10 48 6 M62 28 Q68 10 76 6" stroke="#0284c7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <circle cx="46" cy="5" r="2" fill="#0284c7"/>
+                                <circle cx="78" cy="5" r="2" fill="#0284c7"/>
+                                <!-- Body -->
+                                <path d="M15 48 C15 24 95 20 120 42 C135 54 140 50 148 36 C152 46 146 58 136 60 C142 66 138 72 130 68 C110 74 25 74 15 48 Z" fill="#0369a1"/>
+                                <!-- Belly -->
+                                <path d="M20 55 Q60 72 100 58 Q60 64 20 55 Z" fill="#e0f2fe"/>
+                                <!-- Eye -->
+                                <circle cx="38" cy="48" r="2.8" fill="#0f172a"/>
+                                <!-- Fin -->
+                                <path d="M58 58 Q68 74 78 60" fill="#0284c7"/>
+                                <text x="62" y="18" font-size="9" font-weight="700" fill="#0369a1" text-anchor="middle">Blowhole</text>
+                            </g>
+                            <!-- Small Bat (Flying Mammal) -->
+                            <g transform="translate(215, 10)">
+                                <path d="M28 20 Q12 6 2 18 Q12 22 18 26 Q22 22 28 20 Z" fill="#334155"/>
+                                <path d="M36 20 Q52 6 62 18 Q52 22 46 26 Q42 22 36 20 Z" fill="#334155"/>
+                                <ellipse cx="32" cy="22" rx="7" ry="10" fill="#475569"/>
+                                <polygon points="27,13 30,6 32,14" fill="#475569"/>
+                                <polygon points="37,13 34,6 32,14" fill="#475569"/>
+                                <text x="32" y="42" font-size="8" font-weight="700" fill="#334155" text-anchor="middle">Bat</text>
+                            </g>
+                            <text x="80" y="140" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">Hair / Fur • Lungs</text>
+                            <text x="270" y="140" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Warm-Blooded</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 sm:p-6 flex-grow flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xl font-extrabold text-sky-900">1. Mammals</h3>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Warm-Blooded</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                            <li class="flex gap-2"><span>•</span><span>Outer covering: <strong>Hair or fur</strong>.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Skeleton: Bony skeleton with a <strong>backbone</strong> inside.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Breathing: Breathe through <strong>lungs</strong> (whales/dolphins take in air through <strong>blowholes</strong>).</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Habitat: Mostly on land; some live in water (whale, dolphin); <strong>bats</strong> are the only mammals that can fly.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Reproduction: Mostly <strong>give birth to young alive</strong> and produce <strong>milk</strong> to feed their young.</span></li>
+                        </ul>
+                        <div class="mt-auto bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-900">
+                            <strong>⭐ Special Exception:</strong> The <strong>platypus</strong> and <strong>echidna</strong> are mammals that <strong>lay eggs</strong>!
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. BIRDS -->
+                <article class="bg-white rounded-3xl border border-teal-100 shadow-md overflow-hidden card-hover flex flex-col">
+                    <div class="bg-emerald-50 border-b border-emerald-100 p-4 flex items-center justify-center">
+                        <!-- Custom Inline SVG: Eagle & Penguin -->
+                        <svg viewBox="0 0 360 150" class="w-full max-w-[340px] h-auto" aria-label="Birds illustration">
+                            <rect width="360" height="150" rx="16" fill="#d1fae5"/>
+                            <!-- Branch -->
+                            <path d="M25 110 Q95 100 175 112" stroke="#78350f" stroke-width="8" stroke-linecap="round" fill="none"/>
+                            <!-- Flying/Perched Bird (Eagle style) -->
+                            <g transform="translate(55, 22)">
+                                <!-- Wing -->
+                                <path d="M40 42 Q12 10 5 35 Q18 48 45 55 Z" fill="#78350f"/>
+                                <!-- Body -->
+                                <ellipse cx="58" cy="54" rx="28" ry="20" fill="#92400e"/>
+                                <!-- Tail -->
+                                <polygon points="32,58 10,72 28,76 40,64" fill="#78350f"/>
+                                <!-- Head -->
+                                <circle cx="82" cy="36" r="15" fill="#ffffff"/>
+                                <!-- Beak -->
+                                <polygon points="95,33 114,38 95,43" fill="#f59e0b"/>
+                                <!-- Eye -->
+                                <circle cx="86" cy="33" r="2.8" fill="#0f172a"/>
+                                <!-- Legs -->
+                                <path d="M54 72 L52 84 M64 72 L66 84" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                                <!-- Labels -->
+                                <text x="116" y="30" font-size="9" font-weight="700" fill="#92400e">Beak</text>
+                                <text x="12" y="16" font-size="9" font-weight="700" fill="#78350f">Wing</text>
+                            </g>
+                            <!-- Penguin (Flightless Bird) -->
+                            <g transform="translate(230, 26)">
+                                <!-- Ground/Ice -->
+                                <ellipse cx="42" cy="100" rx="44" ry="10" fill="#bae6fd"/>
+                                <!-- Body -->
+                                <ellipse cx="42" cy="60" rx="26" ry="36" fill="#1e293b"/>
+                                <!-- Belly -->
+                                <ellipse cx="44" cy="64" rx="16" ry="27" fill="#ffffff"/>
+                                <!-- Flipper/Wing -->
+                                <path d="M18 48 Q4 66 16 82 Q24 68 24 54 Z" fill="#0f172a"/>
+                                <path d="M66 48 Q80 66 68 82 Q60 68 60 54 Z" fill="#0f172a"/>
+                                <!-- Head -->
+                                <circle cx="42" cy="26" r="16" fill="#1e293b"/>
+                                <!-- Eye -->
+                                <circle cx="47" cy="24" r="2.5" fill="#ffffff"/>
+                                <circle cx="48" cy="24" r="1.2" fill="#0f172a"/>
+                                <!-- Beak -->
+                                <polygon points="56,24 69,28 56,31" fill="#f97316"/>
+                                <!-- Feet -->
+                                <ellipse cx="32" cy="95" rx="8" ry="4" fill="#f97316"/>
+                                <ellipse cx="52" cy="95" rx="8" ry="4" fill="#f97316"/>
+                            </g>
+                            <text x="105" y="140" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">Feathers • Beak • Wings</text>
+                            <text x="272" y="140" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">Penguin (Cannot Fly)</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 sm:p-6 flex-grow flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xl font-extrabold text-emerald-900">2. Birds</h3>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Warm-Blooded</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                            <li class="flex gap-2"><span>•</span><span>Outer covering: <strong>Feathers</strong> (help keep them warm).</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Body parts: <strong>Beak</strong> (to eat) and <strong>wings</strong>.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Skeleton: Bony skeleton with a <strong>backbone</strong> inside.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Breathing: Breathe through <strong>lungs</strong>.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Reproduction: <strong>ALL birds lay eggs</strong>.</span></li>
+                        </ul>
+                        <div class="mt-auto bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-xs text-emerald-900">
+                            <strong>⭐ Did You Know?</strong> All birds have wings, but not all can fly! <strong>Ostriches</strong> and <strong>penguins</strong> are flightless birds.
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. FISH -->
+                <article class="bg-white rounded-3xl border border-teal-100 shadow-md overflow-hidden card-hover flex flex-col">
+                    <div class="bg-cyan-50 border-b border-cyan-100 p-4 flex items-center justify-center">
+                        <!-- Custom Inline SVG: Labeled Fish -->
+                        <svg viewBox="0 0 360 150" class="w-full max-w-[340px] h-auto" aria-label="Labeled fish illustration">
+                            <rect width="360" height="150" rx="16" fill="#cffafe"/>
+                            <!-- Bubbles -->
+                            <circle cx="288" cy="52" r="5" fill="#ffffff" opacity="0.7"/>
+                            <circle cx="298" cy="36" r="4" fill="#ffffff" opacity="0.7"/>
+                            <circle cx="290" cy="22" r="3" fill="#ffffff" opacity="0.7"/>
+                            <!-- Fish Body -->
+                            <g transform="translate(80, 32)">
+                                <!-- Tail Fin -->
+                                <polygon points="10,42 -22,12 -10,42 -22,72" fill="#0ea5e9"/>
+                                <!-- Top Fin -->
+                                <path d="M55 18 Q90 -5 125 20 Z" fill="#0284c7"/>
+                                <!-- Bottom Fin -->
+                                <path d="M75 68 Q95 88 112 66 Z" fill="#0284c7"/>
+                                <!-- Main Body -->
+                                <ellipse cx="95" cy="42" rx="82" ry="34" fill="#38bdf8"/>
+                                <!-- Backbone hint inside -->
+                                <line x1="25" y1="42" x2="128" y2="42" stroke="#e0f2fe" stroke-width="3" stroke-dasharray="4 4"/>
+                                <!-- Scales pattern -->
+                                <path d="M70 30 Q78 36 70 42 M88 26 Q96 32 88 38 M88 42 Q96 48 88 54 M106 30 Q114 36 106 42 M106 46 Q114 52 106 58" stroke="#0369a1" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <!-- Gill slit -->
+                                <path d="M132 22 Q120 42 132 62" stroke="#0f172a" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <!-- Eye -->
+                                <circle cx="152" cy="34" r="5" fill="#ffffff"/>
+                                <circle cx="153" cy="34" r="2.5" fill="#0f172a"/>
+                                <!-- Mouth -->
+                                <path d="M174 44 Q166 47 162 44" stroke="#0f172a" stroke-width="2" fill="none"/>
+                                <!-- Side Fin -->
+                                <path d="M112 52 Q98 62 110 68 Q122 60 112 52 Z" fill="#0284c7"/>
+                            </g>
+                            <!-- Label Lines -->
+                            <line x1="172" y1="28" x2="172" y2="14" stroke="#0369a1" stroke-width="1.5"/>
+                            <text x="172" y="11" font-size="9" font-weight="700" fill="#0369a1" text-anchor="middle">Fins (to swim)</text>
+
+                            <line x1="207" y1="54" x2="232" y2="28" stroke="#0f172a" stroke-width="1.5"/>
+                            <text x="255" y="25" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">Gills</text>
+
+                            <line x1="175" y1="90" x2="175" y2="128" stroke="#0369a1" stroke-width="1.5"/>
+                            <text x="175" y="140" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Scales • Backbone Inside</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 sm:p-6 flex-grow flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xl font-extrabold text-cyan-900">3. Fish</h3>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700">Cold-Blooded</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                            <li class="flex gap-2"><span>•</span><span>Outer covering: <strong>Scales</strong> to protect their body.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Body parts: <strong>Fins</strong> (to swim) and <strong>gills</strong>.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Skeleton: Bony skeleton with a <strong>backbone</strong> inside.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Breathing: Take in water with oxygen; oxygen is absorbed through <strong>gills</strong>.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Habitat: Live in water.</span></li>
+                        </ul>
+                        <div class="mt-auto bg-cyan-50 border border-cyan-200 rounded-2xl p-3 text-xs text-cyan-900">
+                            <strong>⭐ Special Exception:</strong> Most fish lay eggs, but <strong>sharks, guppies, and mollies</strong> give birth to their young alive!
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. REPTILES -->
+                <article class="bg-white rounded-3xl border border-teal-100 shadow-md overflow-hidden card-hover flex flex-col">
+                    <div class="bg-lime-50 border-b border-lime-100 p-4 flex items-center justify-center">
+                        <!-- Custom Inline SVG: Crocodile & Tortoise + Sun -->
+                        <svg viewBox="0 0 360 150" class="w-full max-w-[340px] h-auto" aria-label="Reptiles illustration">
+                            <rect width="360" height="150" rx="16" fill="#ecfccb"/>
+                            <!-- Sun (basking!) -->
+                            <circle cx="318" cy="34" r="18" fill="#facc15"/>
+                            <path d="M318 8 L318 14 M318 54 L318 60 M292 34 L298 34 M338 34 L344 34 M299 15 L303 19 M333 49 L337 53 M337 15 L333 19 M303 49 L299 53" stroke="#eab308" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Crocodile -->
+                            <g transform="translate(20, 62)">
+                                <!-- Tail -->
+                                <path d="M10 38 Q35 28 55 36 L55 48 Q25 50 10 38 Z" fill="#15803d"/>
+                                <!-- Legs -->
+                                <rect x="65" y="46" width="12" height="16" rx="4" fill="#166534"/>
+                                <rect x="115" y="46" width="12" height="16" rx="4" fill="#166534"/>
+                                <!-- Body -->
+                                <rect x="48" y="26" width="90" height="26" rx="12" fill="#16a34a"/>
+                                <!-- Spikes/Scales -->
+                                <polygon points="60,26 65,18 70,26" fill="#15803d"/>
+                                <polygon points="78,26 83,18 88,26" fill="#15803d"/>
+                                <polygon points="96,26 101,18 106,26" fill="#15803d"/>
+                                <polygon points="114,26 119,18 124,26" fill="#15803d"/>
+                                <!-- Snout -->
+                                <path d="M132 30 L178 32 L176 46 L132 48 Z" fill="#16a34a"/>
+                                <!-- Teeth -->
+                                <polygon points="146,46 149,51 152,46" fill="#ffffff"/>
+                                <polygon points="160,46 163,51 166,46" fill="#ffffff"/>
+                                <!-- Eye -->
+                                <circle cx="136" cy="28" r="5" fill="#15803d"/>
+                                <circle cx="138" cy="27" r="2" fill="#0f172a"/>
+                            </g>
+                            <!-- Tortoise -->
+                            <g transform="translate(222, 62)">
+                                <!-- Legs -->
+                                <rect x="20" y="48" width="12" height="14" rx="4" fill="#4d7c0f"/>
+                                <rect x="58" y="48" width="12" height="14" rx="4" fill="#4d7c0f"/>
+                                <!-- Head -->
+                                <circle cx="88" cy="40" r="10" fill="#65a30d"/>
+                                <circle cx="91" cy="38" r="2" fill="#0f172a"/>
+                                <!-- Shell -->
+                                <path d="M12 48 A34 32 0 0 1 80 48 Z" fill="#365314"/>
+                                <path d="M26 48 A20 18 0 0 1 66 48" stroke="#a3e635" stroke-width="2" fill="none"/>
+                                <line x1="46" y1="16" x2="46" y2="48" stroke="#a3e635" stroke-width="2"/>
+                            </g>
+                            <text x="115" y="140" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">Dry Scales • Lungs</text>
+                            <text x="275" y="140" font-size="10" font-weight="700" fill="#3f6212" text-anchor="middle">Basks in Sun to Warm Up</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 sm:p-6 flex-grow flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xl font-extrabold text-lime-900">4. Reptiles</h3>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700">Cold-Blooded</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                            <li class="flex gap-2"><span>•</span><span>Outer covering: <strong>Dry skin covered with scales</strong>.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Skeleton: Bony skeleton with a <strong>backbone</strong> inside.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Breathing: Breathe through <strong>lungs</strong>.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Temperature: Cold-blooded—<strong>bask under the Sun</strong> to warm up, <strong>hide in the shade</strong> when too hot.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Habitat: Land (iguana, tortoise), water (sea turtle), or both (crocodile).</span></li>
+                        </ul>
+                        <div class="mt-auto bg-lime-50 border border-lime-200 rounded-2xl p-3 text-xs text-lime-900">
+                            <strong>⭐ Special Exception:</strong> Most reptiles lay <strong>eggs with shells</strong>, but <strong>boa constrictors</strong> give birth to young alive!
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. AMPHIBIANS -->
+                <article class="bg-white rounded-3xl border border-teal-100 shadow-md overflow-hidden card-hover flex flex-col">
+                    <div class="bg-teal-50 border-b border-teal-100 p-4 flex items-center justify-center">
+                        <!-- Custom Inline SVG: Frog & Tadpole -->
+                        <svg viewBox="0 0 360 150" class="w-full max-w-[340px] h-auto" aria-label="Amphibians frog and tadpole illustration">
+                            <rect width="360" height="150" rx="16" fill="#ccfbf1"/>
+                            <!-- Lily pad -->
+                            <ellipse cx="110" cy="108" rx="68" ry="18" fill="#10b981"/>
+                            <!-- Water area for tadpole -->
+                            <path d="M190 95 Q250 85 350 95 L350 140 Q270 145 190 135 Z" fill="#06b6d4" opacity="0.35"/>
+                            <!-- Adult Frog -->
+                            <g transform="translate(65, 38)">
+                                <!-- Back legs -->
+                                <ellipse cx="18" cy="60" rx="16" ry="10" fill="#059669" transform="rotate(-25 18 60)"/>
+                                <ellipse cx="72" cy="60" rx="16" ry="10" fill="#059669" transform="rotate(25 72 60)"/>
+                                <!-- Body -->
+                                <ellipse cx="45" cy="48" rx="28" ry="22" fill="#10b981"/>
+                                <!-- Belly -->
+                                <ellipse cx="45" cy="54" rx="18" ry="12" fill="#a7f3d0"/>
+                                <!-- Eyes -->
+                                <circle cx="30" cy="28" r="9" fill="#10b981"/>
+                                <circle cx="60" cy="28" r="9" fill="#10b981"/>
+                                <circle cx="30" cy="27" r="5" fill="#ffffff"/>
+                                <circle cx="60" cy="27" r="5" fill="#ffffff"/>
+                                <circle cx="30" cy="27" r="2.5" fill="#0f172a"/>
+                                <circle cx="60" cy="27" r="2.5" fill="#0f172a"/>
+                                <!-- Smile -->
+                                <path d="M32 42 Q45 50 58 42" stroke="#065f46" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <!-- Moist droplets -->
+                                <circle cx="78" cy="36" r="2.5" fill="#0ea5e9"/>
+                                <circle cx="84" cy="46" r="2" fill="#0ea5e9"/>
+                            </g>
+                            <!-- Tadpole (Young) -->
+                            <g transform="translate(225, 68)">
+                                <path d="M40 34 Q70 24 95 36 Q70 46 40 38 Z" fill="#0f766e"/>
+                                <ellipse cx="32" cy="36" rx="16" ry="11" fill="#115e59"/>
+                                <circle cx="24" cy="33" r="2.2" fill="#ffffff"/>
+                                <circle cx="23" cy="33" r="1" fill="#0f172a"/>
+                                <text x="48" y="16" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">Tadpole (Gills)</text>
+                            </g>
+                            <text x="110" y="140" font-size="10" font-weight="700" fill="#065f46" text-anchor="middle">Moist Skin • Lungs</text>
+                            <text x="275" y="140" font-size="10" font-weight="700" fill="#0e7490" text-anchor="middle">Young Live in Water</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 sm:p-6 flex-grow flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xl font-extrabold text-teal-900">5. Amphibians</h3>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700">Cold-Blooded</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                            <li class="flex gap-2"><span>•</span><span>Outer covering: <strong>Moist skin</strong> (must stay wet to help breathe).</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Skeleton: Bony skeleton with a <strong>backbone</strong> inside.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Breathing: Young (<strong>tadpoles</strong>) use <strong>gills</strong> in water. Adults use <strong>lungs</strong> on land and their <strong>moist skin</strong>.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Habitat: Adults live on land and in water; young live mainly in water.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Reproduction: Mostly lay <strong>eggs without shells</strong> (jelly-like).</span></li>
+                        </ul>
+                        <div class="mt-auto bg-teal-50 border border-teal-200 rounded-2xl p-3 text-xs text-teal-900">
+                            <strong>⭐ Examples:</strong> Frogs, toads, salamanders, and animals with both gills &amp; lungs like axolotls!
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. INSECTS -->
+                <article class="bg-white rounded-3xl border border-teal-100 shadow-md overflow-hidden card-hover flex flex-col">
+                    <div class="bg-amber-50 border-b border-amber-100 p-4 flex items-center justify-center">
+                        <!-- Custom Inline SVG: Labeled Ant (3 Body Parts, 6 Legs, Feelers) -->
+                        <svg viewBox="0 0 360 150" class="w-full max-w-[340px] h-auto" aria-label="Labeled insect ant illustration">
+                            <rect width="360" height="150" rx="16" fill="#fef3c7"/>
+                            <!-- Ant Body -->
+                            <g transform="translate(80, 42)">
+                                <!-- 6 Legs (3 pairs) -->
+                                <path d="M85 38 L70 14 L56 10" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <path d="M95 44 L98 16 L112 10" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <path d="M105 38 L124 14 L138 12" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                                <path d="M85 48 L70 72 L56 76" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <path d="M95 48 L98 76 L112 80" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                <path d="M105 48 L124 72 L138 74" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                                <!-- Feelers / Antennae -->
+                                <path d="M150 32 Q168 18 182 22" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <path d="M150 48 Q168 62 182 58" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+                                <!-- Abdomen -->
+                                <ellipse cx="44" cy="40" rx="28" ry="18" fill="#b45309"/>
+                                <!-- Thorax -->
+                                <ellipse cx="95" cy="40" rx="22" ry="13" fill="#d97706"/>
+                                <!-- Head -->
+                                <circle cx="136" cy="40" r="16" fill="#92400e"/>
+                                <!-- Eyes -->
+                                <circle cx="143" cy="34" r="3" fill="#0f172a"/>
+                                <circle cx="143" cy="46" r="3" fill="#0f172a"/>
+                                <!-- Tiny breathing holes indicator -->
+                                <circle cx="34" cy="40" r="2" fill="#fde68a"/>
+                                <circle cx="44" cy="40" r="2" fill="#fde68a"/>
+                                <circle cx="54" cy="40" r="2" fill="#fde68a"/>
+                            </g>
+                            <!-- Labels -->
+                            <text x="122" y="26" font-size="9" font-weight="700" fill="#78350f" text-anchor="middle">Abdomen</text>
+                            <line x1="122" y1="30" x2="122" y2="62" stroke="#78350f" stroke-width="1.2" stroke-dasharray="2 2"/>
+
+                            <text x="175" y="20" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">Thorax</text>
+                            <text x="218" y="26" font-size="9" font-weight="700" fill="#78350f" text-anchor="middle">Head</text>
+                            <text x="292" y="66" font-size="9" font-weight="700" fill="#78350f" text-anchor="middle">Feelers</text>
+
+                            <text x="180" y="140" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">6 Legs • 3 Body Parts • NO Backbone</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 sm:p-6 flex-grow flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xl font-extrabold text-amber-900">6. Insects</h3>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-100 text-sky-700">Cold-Blooded</span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-700 mb-4">
+                            <li class="flex gap-2"><span>•</span><span>Body parts: <strong>6 legs</strong>, <strong>3 body parts</strong> (head, thorax, abdomen), and <strong>feelers</strong>.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Wings: Some have wings (dragonfly, butterfly); some have no wings (some beetles/ants).</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Skeleton: <strong>NO backbone!</strong> Have a <strong>hard outer covering</strong> (exoskeleton) for support and protection.</span></li>
+                            <li class="flex gap-2"><span>•</span><span>Breathing: Breathe through <strong>tiny breathing holes</strong> on their outer covering.</span></li>
+                        </ul>
+                        <div class="mt-auto bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs text-amber-900">
+                            <strong>⭐ Special Exception:</strong> Most insects lay eggs, but <strong>aphids</strong> give birth to their young alive!
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Warm-Blooded vs Cold-Blooded Visual Callout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-3xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-2xl shrink-0 shadow">
+                        🔥
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-rose-900 text-base mb-1">Warm-Blooded Animals</h4>
+                        <p class="text-sm text-rose-800 leading-relaxed">
+                            Can maintain a <strong>constant body temperature</strong> regardless of their surroundings.
+                        </p>
+                        <div class="mt-2 inline-flex gap-2 text-xs font-bold">
+                            <span class="bg-white px-2.5 py-1 rounded-lg text-rose-700 border border-rose-200">Mammals</span>
+                            <span class="bg-white px-2.5 py-1 rounded-lg text-rose-700 border border-rose-200">Birds</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-5 flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center text-2xl shrink-0 shadow">
+                        ❄️
+                    </div>
+                    <div>
+                        <h4 class="font-extrabold text-sky-900 text-base mb-1">Cold-Blooded Animals</h4>
+                        <p class="text-sm text-sky-800 leading-relaxed">
+                            <strong>Cannot</strong> maintain a constant body temperature. Their temperature changes with their surroundings.
+                        </p>
+                        <div class="mt-2 flex flex-wrap gap-1.5 text-xs font-bold">
+                            <span class="bg-white px-2.5 py-1 rounded-lg text-sky-700 border border-sky-200">Fish</span>
+                            <span class="bg-white px-2.5 py-1 rounded-lg text-sky-700 border border-sky-200">Reptiles</span>
+                            <span class="bg-white px-2.5 py-1 rounded-lg text-sky-700 border border-sky-200">Amphibians</span>
+                            <span class="bg-white px-2.5 py-1 rounded-lg text-sky-700 border border-sky-200">Insects</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Comparison Table -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-md overflow-hidden">
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
+                    <h3 class="font-extrabold text-slate-900 text-lg">📊 Summary Comparison Table — All 6 Animal Groups</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+                        <thead>
+                            <tr class="bg-teal-600 text-white">
+                                <th class="p-3.5 font-bold">Group</th>
+                                <th class="p-3.5 font-bold">Habitat</th>
+                                <th class="p-3.5 font-bold">Backbone?</th>
+                                <th class="p-3.5 font-bold">Outer Covering</th>
+                                <th class="p-3.5 font-bold">Breathing</th>
+                                <th class="p-3.5 font-bold">Body Temp</th>
+                                <th class="p-3.5 font-bold">Reproduction</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-sky-800">Mammals</td>
+                                <td class="p-3.5">Land &amp; water</td>
+                                <td class="p-3.5 text-emerald-700 font-semibold">Yes</td>
+                                <td class="p-3.5">Hair or fur</td>
+                                <td class="p-3.5">Lungs (blowhole)</td>
+                                <td class="p-3.5"><span class="text-rose-600 font-bold">Warm</span></td>
+                                <td class="p-3.5">Mostly live birth*</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-emerald-800">Birds</td>
+                                <td class="p-3.5">Land (air/water)</td>
+                                <td class="p-3.5 text-emerald-700 font-semibold">Yes</td>
+                                <td class="p-3.5">Feathers</td>
+                                <td class="p-3.5">Lungs</td>
+                                <td class="p-3.5"><span class="text-rose-600 font-bold">Warm</span></td>
+                                <td class="p-3.5">All lay eggs</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-cyan-800">Fish</td>
+                                <td class="p-3.5">Water</td>
+                                <td class="p-3.5 text-emerald-700 font-semibold">Yes</td>
+                                <td class="p-3.5">Scales</td>
+                                <td class="p-3.5">Gills</td>
+                                <td class="p-3.5"><span class="text-sky-600 font-bold">Cold</span></td>
+                                <td class="p-3.5">Mostly lay eggs*</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-lime-800">Reptiles</td>
+                                <td class="p-3.5">Land &amp; water</td>
+                                <td class="p-3.5 text-emerald-700 font-semibold">Yes</td>
+                                <td class="p-3.5">Dry scales</td>
+                                <td class="p-3.5">Lungs</td>
+                                <td class="p-3.5"><span class="text-sky-600 font-bold">Cold</span></td>
+                                <td class="p-3.5">Mostly lay eggs w/ shells*</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-teal-800">Amphibians</td>
+                                <td class="p-3.5">Land &amp; water</td>
+                                <td class="p-3.5 text-emerald-700 font-semibold">Yes</td>
+                                <td class="p-3.5">Moist skin</td>
+                                <td class="p-3.5">Gills (young); Lungs &amp; skin (adult)</td>
+                                <td class="p-3.5"><span class="text-sky-600 font-bold">Cold</span></td>
+                                <td class="p-3.5">Mostly lay eggs w/o shells</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-amber-800">Insects</td>
+                                <td class="p-3.5">Mostly land</td>
+                                <td class="p-3.5 text-rose-600 font-bold">No</td>
+                                <td class="p-3.5">Hard outer covering</td>
+                                <td class="p-3.5">Tiny breathing holes</td>
+                                <td class="p-3.5"><span class="text-sky-600 font-bold">Cold</span></td>
+                                <td class="p-3.5">Mostly lay eggs*</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-50 px-6 py-3 text-xs text-slate-600 border-t border-slate-200">
+                    *Exceptions: <strong>Platypus &amp; echidna</strong> (mammals, lay eggs) • <strong>Sharks, guppies &amp; mollies</strong> (fish, live birth) • <strong>Boa constrictor</strong> (reptile, live birth) • <strong>Aphids</strong> (insects, live birth).
+                </div>
+            </div>
+
+            <!-- CTA to Quiz -->
+            <div class="bg-white rounded-3xl border border-teal-200 shadow-lg p-6 sm:p-8 text-center">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Ready to test your knowledge?</h3>
+                <p class="text-slate-600 text-sm sm:text-base mb-5 max-w-xl mx-auto">
+                    Take the interactive 25-question quiz strictly from <strong>Chapter 7: Sorting Animals</strong> with visual pictures, timer, and instant explanations!
+                </p>
+                <button id="cta-start-quiz" type="button" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white font-bold text-base shadow-lg shadow-teal-500/25 transition active:scale-95">
+                    Start Chapter 7 Quiz →
+                </button>
+            </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- TAB 2: INTERACTIVE QUIZ                                 -->
+        <!-- ======================================================= -->
+        <section id="quiz-view" class="hidden space-y-6 fade-in">
+
+            <!-- 2A. QUIZ START SCREEN -->
+            <div id="quiz-start-screen" class="bg-white rounded-3xl shadow-xl border border-teal-100 p-6 sm:p-10 text-center">
+                <div class="inline-flex items-center gap-2 bg-teal-50 text-teal-800 border border-teal-200 px-3.5 py-1.5 rounded-full text-xs font-bold mb-4">
+                    <span>25 Questions</span> • <span>Chapter 7: Sorting Animals</span> • <span>Progressive (Easy → Hard)</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
+                    Chapter 7 Interactive Quiz
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-6">
+                    Answer all 25 multiple-choice questions. Every restart automatically shuffles the questions and the A–D options!
+                </p>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 max-w-md mx-auto text-left space-y-4 mb-7">
+                    <div>
+                        <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                            👤 Student Name (Optional)
+                        </label>
+                        <input id="student-name" type="text" placeholder="Enter your name..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    </div>
+
+                    <div>
+                        <label for="timer-minutes" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                            ⏱️ Countdown Timer (5–60 minutes)
+                        </label>
+                        <div class="flex items-center gap-3">
+                            <input id="timer-minutes" type="range" min="5" max="60" value="20" step="5" class="w-full accent-teal-600 cursor-pointer">
+                            <span id="timer-minutes-label" class="font-mono font-bold text-sm text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-lg shrink-0">20 min</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-slate-500 space-y-1 pt-2 border-t border-slate-200">
+                        <p>🔒 <strong>Immediate Locking:</strong> Answers lock as soon as you click.</p>
+                        <p>🔀 <strong>Auto-Shuffle:</strong> Question order &amp; options shuffle on every retry.</p>
+                        <p>🖼️ <strong>Visual Pictures:</strong> Includes inline SVG diagrams inside questions.</p>
+                    </div>
+                </div>
+
+                <button id="start-quiz-btn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white font-bold text-base shadow-lg shadow-teal-500/25 transition active:scale-95">
+                    Start Quiz 🚀
+                </button>
+            </div>
+
+            <!-- 2B. ACTIVE QUIZ SCREEN -->
+            <div id="quiz-active-screen" class="hidden space-y-4">
+                <!-- Progress Bar -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span id="q-group-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-teal-100 text-teal-800">
+                                Chapter 7
+                            </span>
+                            <span id="q-diff-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-green-100 text-green-800">
+                                Easy
+                            </span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-bold text-slate-600">
+                            Question <span id="q-current-num" class="text-teal-700">1</span> / <span id="q-total-num">25</span>
+                            <span class="mx-2 text-slate-300">|</span>
+                            Correct: <span id="live-correct" class="text-emerald-600">0</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-sky-500 transition-all duration-300 rounded-full" style="width: 4%"></div>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-white rounded-3xl shadow-lg border border-slate-100 p-5 sm:p-8">
+                    <!-- Dynamic Inline SVG Visual Picture inside Question -->
+                    <div id="q-visual-container" class="hidden mb-5 flex justify-center bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                        <!-- SVG injected by JS -->
+                    </div>
+
+                    <div class="flex items-start gap-3 mb-6">
+                        <span id="q-emoji" class="text-3xl select-none shrink-0 mt-0.5">🐾</span>
+                        <h3 id="q-text" class="text-base sm:text-xl font-bold text-slate-900 leading-snug">
+                            Loading question...
+                        </h3>
+                    </div>
+
+                    <!-- Options -->
+                    <div id="options-container" class="space-y-3"></div>
+
+                    <!-- Instant Explanation Box -->
+                    <div id="feedback-box" class="hidden mt-6 rounded-2xl p-4 sm:p-5 border text-sm fade-in">
+                        <div class="flex items-start gap-2.5">
+                            <span id="feedback-icon" class="text-xl shrink-0"></span>
+                            <div>
+                                <div id="feedback-title" class="font-extrabold mb-1"></div>
+                                <p id="feedback-text" class="text-slate-700 leading-relaxed"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <button id="prev-btn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                            ← Previous
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <button id="next-btn" type="button" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow transition">
+                                Next →
+                            </button>
+                            <button id="finish-btn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                                Finish &amp; See Results 🏁
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Navigator Grid -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Navigator</span>
+                        <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Correct</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Wrong</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span> Unanswered</span>
+                        </div>
+                    </div>
+                    <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- 2C. RESULTS & REVIEW SCREEN -->
+            <div id="quiz-result-screen" class="hidden space-y-6 fade-in">
+                <div class="bg-white rounded-3xl shadow-xl border border-teal-100 p-6 sm:p-10 text-center">
+                    <div id="res-emoji" class="text-5xl sm:text-6xl mb-3">🎉</div>
+                    <div id="res-badge" class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-teal-100 text-teal-800 mb-3">
+                        Great Job!
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">
+                        Chapter 7 Quiz Results
+                    </h2>
+                    <p id="res-subtitle" class="text-slate-600 text-sm sm:text-base mb-6"></p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto mb-8">
+                        <div class="bg-teal-50 border border-teal-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-teal-700 uppercase">Score</div>
+                            <div id="res-score" class="text-2xl sm:text-3xl font-extrabold text-teal-900 mt-1">0/25</div>
+                        </div>
+                        <div class="bg-sky-50 border border-sky-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-sky-700 uppercase">Percentage</div>
+                            <div id="res-percent" class="text-2xl sm:text-3xl font-extrabold text-sky-900 mt-1">0%</div>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-emerald-700 uppercase">Correct / Wrong</div>
+                            <div class="text-xl sm:text-2xl font-extrabold mt-1.5">
+                                <span id="res-correct" class="text-emerald-700">0</span>
+                                <span class="text-slate-300 mx-1">/</span>
+                                <span id="res-wrong" class="text-rose-600">0</span>
+                            </div>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-100 rounded-2xl p-4">
+                            <div class="text-xs font-bold text-amber-700 uppercase">Time Taken</div>
+                            <div id="res-time" class="text-xl sm:text-2xl font-extrabold text-amber-900 mt-1.5 font-mono">00:00</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button id="retake-btn" type="button" class="px-7 py-3 rounded-2xl bg-gradient-to-r from-teal-600 to-sky-600 hover:from-teal-700 hover:to-sky-700 text-white font-bold text-sm sm:text-base shadow-lg transition active:scale-95">
+                            🔄 Retake Quiz (Shuffled)
+                        </button>
+                        <button id="review-module-btn" type="button" class="px-7 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm sm:text-base border border-slate-200 transition">
+                            📖 Review Study Module
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Full Review List -->
+                <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-5 sm:p-8">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4">
+                        📋 Full Question-by-Question Review
+                    </h3>
+                    <div id="review-container" class="space-y-4"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center fade-in">
+            <div class="text-4xl mb-3">📝</div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-2">Submit Quiz Now?</h3>
+            <p id="modal-msg" class="text-sm text-slate-600 mb-6"></p>
+            <div class="flex items-center justify-center gap-3">
+                <button id="modal-cancel" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+                    Go Back
+                </button>
+                <button id="modal-confirm" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow">
+                    Yes, Submit
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-teal-100 py-4 mt-8">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs sm:text-sm font-medium text-slate-500">
+            <strong class="text-teal-700">IMPROVE CLASS</strong> • Made by <span class="font-bold text-slate-700">Sujato Andika Nanda</span>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // INLINE SVG VISUALS FOR QUIZ QUESTIONS
+        // ============================================================
+        const SVGS = {
+            reptileBask: `
+                <svg viewBox="0 0 280 110" class="w-full max-w-[260px] h-auto">
+                    <rect width="280" height="110" rx="14" fill="#ecfccb"/>
+                    <circle cx="240" cy="28" r="14" fill="#facc15"/>
+                    <path d="M20 88 Q120 78 260 88 L260 110 L20 110 Z" fill="#bef264"/>
+                    <ellipse cx="120" cy="70" rx="48" ry="14" fill="#16a34a"/>
+                    <path d="M162 66 L195 68 L192 76 L160 76 Z" fill="#16a34a"/>
+                    <path d="M74 70 L32 76 L40 62 Z" fill="#15803d"/>
+                    <circle cx="166" cy="64" r="3" fill="#0f172a"/>
+                    <text x="140" y="25" font-size="10" font-weight="700" fill="#3f6212" text-anchor="middle">Dry Scales • Basking in Sun</text>
+                </svg>`,
+            fishDiagram: `
+                <svg viewBox="0 0 280 115" class="w-full max-w-[260px] h-auto">
+                    <rect width="280" height="115" rx="14" fill="#cffafe"/>
+                    <g transform="translate(55, 22)">
+                        <polygon points="10,36 -16,12 -6,36 -16,60" fill="#0ea5e9"/>
+                        <path d="M45 16 Q75 -2 105 18 Z" fill="#0284c7"/>
+                        <ellipse cx="82" cy="36" rx="68" ry="26" fill="#38bdf8"/>
+                        <path d="M112 20 Q102 36 112 52" stroke="#0f172a" stroke-width="3" fill="none"/>
+                        <circle cx="128" cy="30" r="4" fill="#ffffff"/>
+                        <circle cx="129" cy="30" r="2" fill="#0f172a"/>
+                    </g>
+                    <line x1="167" y1="42" x2="195" y2="24" stroke="#0f172a" stroke-width="1.5"/>
+                    <text x="218" y="24" font-size="10" font-weight="800" fill="#0f172a" text-anchor="middle">?</text>
+                    <text x="140" y="102" font-size="9" font-weight="700" fill="#0369a1" text-anchor="middle">Breathing organ of a fish</text>
+                </svg>`,
+            insectDiagram: `
+                <svg viewBox="0 0 280 115" class="w-full max-w-[260px] h-auto">
+                    <rect width="280" height="115" rx="14" fill="#fef3c7"/>
+                    <g transform="translate(60, 28)">
+                        <path d="M70 30 L58 10 M82 30 L85 8 M94 30 L108 10" stroke="#78350f" stroke-width="2.5" fill="none"/>
+                        <path d="M70 38 L58 58 M82 38 L85 60 M94 38 L108 58" stroke="#78350f" stroke-width="2.5" fill="none"/>
+                        <ellipse cx="38" cy="34" rx="22" ry="14" fill="#b45309"/>
+                        <ellipse cx="80" cy="34" rx="18" ry="10" fill="#d97706"/>
+                        <circle cx="114" cy="34" r="13" fill="#92400e"/>
+                        <path d="M126 28 Q142 16 152 20 M126 40 Q142 52 152 48" stroke="#78350f" stroke-width="2" fill="none"/>
+                    </g>
+                    <text x="140" y="102" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">3 Body Parts • 6 Legs • No Backbone</text>
+                </svg>`,
+            frogTadpole: `
+                <svg viewBox="0 0 280 115" class="w-full max-w-[260px] h-auto">
+                    <rect width="280" height="115" rx="14" fill="#ccfbf1"/>
+                    <ellipse cx="78" cy="76" rx="45" ry="12" fill="#10b981"/>
+                    <ellipse cx="78" cy="52" rx="20" ry="16" fill="#059669"/>
+                    <circle cx="68" cy="36" r="6" fill="#059669"/>
+                    <circle cx="88" cy="36" r="6" fill="#059669"/>
+                    <circle cx="68" cy="36" r="2.5" fill="#fff"/>
+                    <circle cx="88" cy="36" r="2.5" fill="#fff"/>
+                    <g transform="translate(168, 42)">
+                        <path d="M30 22 Q56 14 78 24 Q56 32 30 26 Z" fill="#0f766e"/>
+                        <ellipse cx="22" cy="24" rx="12" ry="8" fill="#115e59"/>
+                        <text x="38" y="8" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">Tadpole</text>
+                    </g>
+                    <text x="78" y="102" font-size="9" font-weight="700" fill="#065f46" text-anchor="middle">Adult Frog</text>
+                    <text x="206" y="102" font-size="9" font-weight="700" fill="#0e7490" text-anchor="middle">Lives in water</text>
+                </svg>`,
+            birdFeathers: `
+                <svg viewBox="0 0 280 115" class="w-full max-w-[260px] h-auto">
+                    <rect width="280" height="115" rx="14" fill="#d1fae5"/>
+                    <g transform="translate(95, 18)">
+                        <ellipse cx="45" cy="48" rx="26" ry="18" fill="#92400e"/>
+                        <circle cx="68" cy="30" r="14" fill="#ffffff"/>
+                        <polygon points="80,27 98,32 80,37" fill="#f59e0b"/>
+                        <circle cx="72" cy="28" r="2.5" fill="#0f172a"/>
+                        <path d="M34 40 Q10 18 6 36 Q18 48 40 50 Z" fill="#78350f"/>
+                    </g>
+                    <text x="140" y="102" font-size="9" font-weight="700" fill="#065f46" text-anchor="middle">Feathers • Beak • Wings</text>
+                </svg>`,
+            whaleBlowhole: `
+                <svg viewBox="0 0 280 115" class="w-full max-w-[260px] h-auto">
+                    <rect width="280" height="115" rx="14" fill="#e0f2fe"/>
+                    <path d="M0 70 Q70 60 140 70 T280 70 L280 115 L0 115 Z" fill="#38bdf8" opacity="0.4"/>
+                    <g transform="translate(65, 28)">
+                        <path d="M58 26 Q52 8 44 4 M58 26 Q64 8 72 4" stroke="#0284c7" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <path d="M12 46 C12 22 88 18 112 38 C126 50 132 46 140 32 C144 42 138 54 128 56 C110 66 20 66 12 46 Z" fill="#0369a1"/>
+                        <circle cx="34" cy="44" r="2.5" fill="#0f172a"/>
+                    </g>
+                    <text x="140" y="102" font-size="9" font-weight="700" fill="#0369a1" text-anchor="middle">Water Mammal taking in air</text>
+                </svg>`
+        };
+
+        // ============================================================
+        // 25 PROGRESSIVE MCQs — CHAPTER 7: SORTING ANIMALS ONLY
+        // ============================================================
+        const ORIGINAL_QUESTIONS = [
+            // EASY (1-9)
+            {
+                id: 1,
+                topic: "Classification",
+                level: "Easy",
+                emoji: "🔍",
+                question: "What does 'classification' mean in science?",
+                options: [
+                    "A way scientists sort and group things based on similarities and differences",
+                    "A way animals hunt for food at night",
+                    "A type of skeleton inside a bird",
+                    "The name of a zoo enclosure"
+                ],
+                answer: 0,
+                explanation: "Classification is a way scientists categorise and sort things based on their similarities and differences."
+            },
+            {
+                id: 2,
+                topic: "Classification",
+                level: "Easy",
+                emoji: "✨",
+                question: "What is a 'distinguishing feature'?",
+                options: [
+                    "Something that makes all animals look identical",
+                    "A feature that makes a thing or animal different from another",
+                    "The food an animal eats every day",
+                    "The temperature of the weather"
+                ],
+                answer: 1,
+                explanation: "A distinguishing feature is a feature that makes a thing, animal, or person different from another."
+            },
+            {
+                id: 3,
+                topic: "Animal Groups",
+                level: "Easy",
+                emoji: "🐾",
+                question: "Scientists classify animals into six main groups. Which of the following is NOT one of the six main groups?",
+                options: ["Mammals", "Birds", "Spiders", "Insects"],
+                answer: 2,
+                explanation: "The six main animal groups are mammals, birds, fish, reptiles, amphibians, and insects. Spiders are not one of these six main groups."
+            },
+            {
+                id: 4,
+                topic: "Reptiles",
+                level: "Easy",
+                emoji: "🦎",
+                visual: SVGS.reptileBask,
+                question: "On the 'Missing Animal' poster, the animal has dry scales, lives on land, likes to bask under the Sun, and hides in the shade when it gets too hot. Which group does it belong to?",
+                options: ["Mammals", "Amphibians", "Reptiles", "Fish"],
+                answer: 2,
+                explanation: "Reptiles have dry scales and are cold-blooded. They bask under the Sun to raise their body temperature and hide in the shade when it gets too hot."
+            },
+            {
+                id: 5,
+                topic: "Mammals",
+                level: "Easy",
+                emoji: "🐘",
+                question: "Which outer covering do ALL mammals have on their bodies?",
+                options: ["Feathers", "Hair or fur", "Dry scales", "Moist skin"],
+                answer: 1,
+                explanation: "All mammals have hair or fur on their bodies, and they produce milk to feed their young."
+            },
+            {
+                id: 6,
+                topic: "Birds",
+                level: "Easy",
+                emoji: "🦅",
+                visual: SVGS.birdFeathers,
+                question: "All birds have feathers, beaks, and wings. What is the main function of a bird's feathers?",
+                options: ["To help them swim underwater", "To help keep them warm", "To help them chew hard food", "To help them breathe"],
+                answer: 1,
+                explanation: "Feathers help keep birds warm. Birds use their beaks to eat."
+            },
+            {
+                id: 7,
+                topic: "Fish",
+                level: "Easy",
+                emoji: "🐟",
+                visual: SVGS.fishDiagram,
+                question: "Look at the fish diagram. What is the organ marked with '?' that helps a fish breathe underwater?",
+                options: ["Lungs", "Blowhole", "Gills", "Tiny breathing holes"],
+                answer: 2,
+                explanation: "Fish have gills to absorb oxygen from the water so they can breathe underwater."
+            },
+            {
+                id: 8,
+                topic: "Fish",
+                level: "Easy",
+                emoji: "🐠",
+                question: "Which body part helps a fish swim through water, and what covers its body for protection?",
+                options: ["Wings; feathers", "Fins; scales", "Six legs; hard outer covering", "Flippers; fur"],
+                answer: 1,
+                explanation: "Fish use their fins to swim in water, and their bodies are covered with scales for protection."
+            },
+            {
+                id: 9,
+                topic: "Mammals",
+                level: "Easy",
+                emoji: "🐺",
+                question: "A chicken, a wolf, and an eagle are shown together. Which animal does NOT belong in the same group?",
+                options: ["Chicken", "Eagle", "Wolf", "All three belong in the same group"],
+                answer: 2,
+                explanation: "A wolf is a mammal (covered with hair/fur), whereas a chicken and an eagle are birds (covered with feathers and have beaks)."
+            },
+
+            // MEDIUM (10-18)
+            {
+                id: 10,
+                topic: "Mammals",
+                level: "Medium",
+                emoji: "🐋",
+                visual: SVGS.whaleBlowhole,
+                question: "Whales and dolphins are mammals that live in water. How do they breathe?",
+                options: [
+                    "Through gills underwater",
+                    "Through their blowholes into their lungs",
+                    "Through their moist skin",
+                    "Through tiny breathing holes on their sides"
+                ],
+                answer: 1,
+                explanation: "Mammals living in water such as whales and dolphins breathe through lungs by taking in air through their blowholes."
+            },
+            {
+                id: 11,
+                topic: "Mammals",
+                level: "Medium",
+                emoji: "🦇",
+                question: "Which statement is TRUE about bats?",
+                options: [
+                    "Bats are birds because they can fly",
+                    "Bats are the only mammals that can fly",
+                    "Bats are insects with six legs",
+                    "Bats are covered in feathers"
+                ],
+                answer: 1,
+                explanation: "Bats have hair/fur and are warm-blooded mammals. They are the only mammals that can fly."
+            },
+            {
+                id: 12,
+                topic: "Birds",
+                level: "Medium",
+                emoji: "🐧",
+                question: "All birds have wings, but not all can fly. Which pair are BOTH flightless birds?",
+                options: [
+                    "Eagle and sparrow",
+                    "Ostrich and penguin",
+                    "Kingfisher and pigeon",
+                    "Chicken and bat"
+                ],
+                answer: 1,
+                explanation: "Ostriches and penguins have wings and feathers, so they are birds, even though they cannot fly."
+            },
+            {
+                id: 13,
+                topic: "Amphibians",
+                level: "Medium",
+                emoji: "🐸",
+                visual: SVGS.frogTadpole,
+                question: "How does a young tadpole breathe compared to an adult frog?",
+                options: [
+                    "Tadpole uses lungs; adult uses gills",
+                    "Tadpole uses gills; adult uses lungs and moist skin",
+                    "Both use tiny breathing holes",
+                    "Both use only dry scales"
+                ],
+                answer: 1,
+                explanation: "Tadpoles live in water and breathe through gills. Adult frogs use lungs on land and also breathe through their moist skin."
+            },
+            {
+                id: 14,
+                topic: "Insects",
+                level: "Medium",
+                emoji: "🐜",
+                visual: SVGS.insectDiagram,
+                question: "Which set of features describes ALL insects?",
+                options: [
+                    "Backbone, 4 legs, and moist skin",
+                    "No backbone, 6 legs, and 3 body parts (head, thorax, abdomen)",
+                    "Hard scales, fins, and gills",
+                    "Warm-blooded, feathers, and beaks"
+                ],
+                answer: 1,
+                explanation: "Insects have 6 legs, 3 body parts (head, thorax, abdomen), no backbone, and a hard outer covering."
+            },
+            {
+                id: 15,
+                topic: "Insects",
+                level: "Medium",
+                emoji: "🦗",
+                question: "Since insects do not have backbones inside their bodies, what supports and protects their bodies, and how do they breathe?",
+                options: [
+                    "A hard outer covering (exoskeleton); tiny breathing holes",
+                    "Soft fur; lungs",
+                    "Dry scales; blowholes",
+                    "Wet skin; gills"
+                ],
+                answer: 0,
+                explanation: "Insects have hard outer coverings to support and protect their bodies, and they breathe through tiny breathing holes on those coverings."
+            },
+            {
+                id: 16,
+                topic: "Insects",
+                level: "Medium",
+                emoji: "🪲",
+                question: "Which statement is TRUE about insect wings?",
+                options: [
+                    "All insects have wings",
+                    "No insects have wings",
+                    "Some insects like dragonflies have wings, while some like beetles have no wings",
+                    "Only insects with backbones have wings"
+                ],
+                answer: 2,
+                explanation: "Some insects such as dragonflies have wings, while other insects such as some beetles have no wings."
+            },
+            {
+                id: 17,
+                topic: "Skeleton",
+                level: "Medium",
+                emoji: "🦴",
+                question: "Which animal group is the ONLY one among the six main groups that does NOT have a bony skeleton with a backbone?",
+                options: ["Amphibians", "Fish", "Reptiles", "Insects"],
+                answer: 3,
+                explanation: "Mammals, birds, fish, reptiles, and amphibians all have backbones inside their bodies. Only insects do not have backbones."
+            },
+            {
+                id: 18,
+                topic: "Body Temp",
+                level: "Medium",
+                emoji: "🔥",
+                question: "Which two animal groups are WARM-BLOODED (able to maintain a constant body temperature)?",
+                options: [
+                    "Fish and amphibians",
+                    "Mammals and birds",
+                    "Reptiles and insects",
+                    "Birds and reptiles"
+                ],
+                answer: 1,
+                explanation: "Only mammals and birds are warm-blooded. Fish, reptiles, amphibians, and insects are cold-blooded."
+            },
+
+            // HARD / HOTS (19-25)
+            {
+                id: 19,
+                topic: "Exceptions",
+                level: "Hard",
+                emoji: "🥚",
+                question: "Most mammals give birth to their young alive. Which TWO mammals are exceptions because they lay eggs?",
+                options: [
+                    "Dolphin and whale",
+                    "Platypus and echidna",
+                    "Elephant and rhinoceros",
+                    "Horse and bat"
+                ],
+                answer: 1,
+                explanation: "The platypus and echidna are mammals that lay eggs instead of giving birth to young alive."
+            },
+            {
+                id: 20,
+                topic: "Exceptions",
+                level: "Hard",
+                emoji: "🦈",
+                question: "Most fish lay eggs. Which group of fish gives birth to their young alive?",
+                options: [
+                    "Sharks, guppies, and mollies",
+                    "Clownfish and goldfish",
+                    "Tuna and salmon",
+                    "Carp and trout"
+                ],
+                answer: 0,
+                explanation: "Some fish such as most sharks, guppies, and mollies reproduce by giving birth to their young alive."
+            },
+            {
+                id: 21,
+                topic: "Exceptions",
+                level: "Hard",
+                emoji: "🐍",
+                question: "How is the reproduction of a boa constrictor different from most other reptiles?",
+                options: [
+                    "It lays eggs without shells",
+                    "It gives birth to its young alive",
+                    "It feeds its young with milk",
+                    "It lays eggs underwater like fish"
+                ],
+                answer: 1,
+                explanation: "Most reptiles lay eggs with shells, but the boa constrictor gives birth to its young alive."
+            },
+            {
+                id: 22,
+                topic: "Exceptions",
+                level: "Hard",
+                emoji: "🍃",
+                question: "Most insects reproduce by laying eggs. Which insect gives birth to its young alive?",
+                options: ["Butterfly", "Ladybird", "Aphid", "Dragonfly"],
+                answer: 2,
+                explanation: "Butterflies and ladybirds lay eggs, whereas aphids reproduce by giving birth to their young alive."
+            },
+            {
+                id: 23,
+                topic: "HOTS Clue",
+                level: "Hard",
+                emoji: "🐿️",
+                question: "An animal can glide through the air from one tree to another, and its body is covered with FUR. Is it a bird or a mammal?",
+                options: [
+                    "A bird, because it can move through the air",
+                    "A mammal, because its body is covered with fur (not feathers)",
+                    "An insect, because it glides between trees",
+                    "A reptile, because it lives in trees"
+                ],
+                answer: 1,
+                explanation: "Even though it glides through the air, it is covered with fur, not feathers. Therefore, it is a mammal!"
+            },
+            {
+                id: 24,
+                topic: "HOTS Clue",
+                level: "Hard",
+                emoji: "💧",
+                question: "An animal has gills and lives in water most of the time. It also has lungs to breathe out of water and can breathe through its moist skin. What type of animal is it?",
+                options: ["Fish", "Reptile", "Amphibian", "Mammal"],
+                answer: 2,
+                explanation: "Having gills, lungs, and moist skin used for breathing are the classic features of an amphibian (such as a salamander or axolotl)."
+            },
+            {
+                id: 25,
+                topic: "Zoologists",
+                level: "Hard",
+                emoji: "🐯",
+                question: "What do zoologists do, and what does 'endangered' mean?",
+                options: [
+                    "Zoologists study animals and protect endangered species (animals in danger of becoming extinct)",
+                    "Zoologists build houses; endangered means very large",
+                    "Zoologists only study plants; endangered means living in water",
+                    "Zoologists hunt animals; endangered means sleeping during the day"
+                ],
+                answer: 0,
+                explanation: "Zoologists investigate how animals interact with their surroundings, classify new animals, and protect endangered animals that are in danger of becoming extinct."
+            }
+        ];
+
+        // ============================================================
+        // STATE & DOM REFERENCES
+        // ============================================================
+        let quizQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = [];
+        let timerInterval = null;
+        let allocatedSeconds = 20 * 60;
+        let remainingSeconds = 20 * 60;
+        let studentName = "";
+
+        const tabModule = document.getElementById('tab-module');
+        const tabQuiz = document.getElementById('tab-quiz');
+        const moduleView = document.getElementById('module-view');
+        const quizView = document.getElementById('quiz-view');
+        const headerTimer = document.getElementById('header-timer');
+        const timerDisplay = document.getElementById('timer-display');
+
+        const ctaStartQuiz = document.getElementById('cta-start-quiz');
+        const quizStartScreen = document.getElementById('quiz-start-screen');
+        const quizActiveScreen = document.getElementById('quiz-active-screen');
+        const quizResultScreen = document.getElementById('quiz-result-screen');
+
+        const studentNameInput = document.getElementById('student-name');
+        const timerSlider = document.getElementById('timer-minutes');
+        const timerLabel = document.getElementById('timer-minutes-label');
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+
+        const qGroupBadge = document.getElementById('q-group-badge');
+        const qDiffBadge = document.getElementById('q-diff-badge');
+        const qCurrentNum = document.getElementById('q-current-num');
+        const qTotalNum = document.getElementById('q-total-num');
+        const liveCorrect = document.getElementById('live-correct');
+        const progressBar = document.getElementById('progress-bar');
+
+        const qVisualContainer = document.getElementById('q-visual-container');
+        const qEmoji = document.getElementById('q-emoji');
+        const qText = document.getElementById('q-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackText = document.getElementById('feedback-text');
+        const questionGrid = document.getElementById('question-grid');
+
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const finishBtn = document.getElementById('finish-btn');
+        const retakeBtn = document.getElementById('retake-btn');
+        const reviewModuleBtn = document.getElementById('review-module-btn');
+
+        const confirmModal = document.getElementById('confirm-modal');
+        const modalMsg = document.getElementById('modal-msg');
+        const modalCancel = document.getElementById('modal-cancel');
+        const modalConfirm = document.getElementById('modal-confirm');
+
+        // ============================================================
+        // TAB SWITCHING
+        // ============================================================
+        function switchTab(target) {
+            if (target === 'module') {
+                moduleView.classList.remove('hidden');
+                quizView.classList.add('hidden');
+                tabModule.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-teal-700 shadow-sm';
+                tabQuiz.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            } else {
+                moduleView.classList.add('hidden');
+                quizView.classList.remove('hidden');
+                tabQuiz.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-white text-teal-700 shadow-sm';
+                tabModule.className = 'px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        tabModule.addEventListener('click', () => switchTab('module'));
+        tabQuiz.addEventListener('click', () => switchTab('quiz'));
+        ctaStartQuiz.addEventListener('click', () => switchTab('quiz'));
+        reviewModuleBtn.addEventListener('click', () => switchTab('module'));
+
+        timerSlider.addEventListener('input', () => {
+            timerLabel.textContent = `${timerSlider.value} min`;
+        });
+
+        // ============================================================
+        // QUIZ LOGIC
+        // ============================================================
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function formatTime(sec) {
+            const safe = Math.max(0, sec);
+            const m = Math.floor(safe / 60);
+            const s = safe % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function prepareQuiz() {
+            const shuffledQs = shuffle(ORIGINAL_QUESTIONS);
+            quizQuestions = shuffledQs.map(q => {
+                const correctText = q.options[q.answer];
+                const shuffledOpts = shuffle(q.options);
+                return {
+                    ...q,
+                    options: shuffledOpts,
+                    answer: shuffledOpts.indexOf(correctText)
+                };
+            });
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            currentIndex = 0;
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            const mins = parseInt(timerSlider.value, 10) || 20;
+            allocatedSeconds = mins * 60;
+            remainingSeconds = allocatedSeconds;
+            timerDisplay.textContent = formatTime(remainingSeconds);
+
+            headerTimer.classList.remove('hidden', 'bg-amber-100', 'border-amber-300', 'bg-rose-100', 'border-rose-300', 'animate-pulse');
+            headerTimer.classList.add('flex', 'bg-slate-100', 'border-slate-200');
+            timerDisplay.classList.remove('text-amber-800', 'text-rose-700');
+
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                timerDisplay.textContent = formatTime(remainingSeconds);
+
+                if (remainingSeconds <= 60) {
+                    headerTimer.classList.remove('bg-slate-100', 'border-slate-200', 'bg-amber-100', 'border-amber-300');
+                    headerTimer.classList.add('bg-rose-100', 'border-rose-300', 'animate-pulse');
+                    timerDisplay.classList.remove('text-amber-800');
+                    timerDisplay.classList.add('text-rose-700');
+                } else if (remainingSeconds <= 120) {
+                    headerTimer.classList.remove('bg-slate-100', 'border-slate-200');
+                    headerTimer.classList.add('bg-amber-100', 'border-amber-300');
+                    timerDisplay.classList.add('text-amber-800');
+                }
+
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    showResults();
+                }
+            }, 1000);
+        }
+
+        function startQuiz() {
+            studentName = (studentNameInput.value || "").trim();
+            prepareQuiz();
+            quizStartScreen.classList.add('hidden');
+            quizResultScreen.classList.add('hidden');
+            quizActiveScreen.classList.remove('hidden');
+            qTotalNum.textContent = quizQuestions.length;
+            startTimer();
+            renderQuestion();
+            renderGrid();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuestion() {
+            const q = quizQuestions[currentIndex];
+            const selected = userAnswers[currentIndex];
+
+            qGroupBadge.textContent = q.topic;
+            qDiffBadge.textContent = q.level;
+            if (q.level === 'Easy') {
+                qDiffBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-green-100 text-green-800';
+            } else if (q.level === 'Medium') {
+                qDiffBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-800';
+            } else {
+                qDiffBadge.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800';
+            }
+
+            qCurrentNum.textContent = currentIndex + 1;
+            const correctCount = userAnswers.reduce((acc, ans, i) => acc + (ans === quizQuestions[i].answer ? 1 : 0), 0);
+            liveCorrect.textContent = correctCount;
+            progressBar.style.width = `${((currentIndex + 1) / quizQuestions.length) * 100}%`;
+
+            // Visual SVG inside question
+            if (q.visual) {
+                qVisualContainer.innerHTML = q.visual;
+                qVisualContainer.classList.remove('hidden');
+            } else {
+                qVisualContainer.innerHTML = '';
+                qVisualContainer.classList.add('hidden');
+            }
+
+            qEmoji.textContent = q.emoji;
+            qText.textContent = q.question;
+
+            const letters = ['A', 'B', 'C', 'D'];
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 flex items-center gap-3 font-medium text-sm sm:text-base';
+
+                if (selected === null) {
+                    btn.classList.add('bg-white', 'border-slate-200', 'text-slate-800', 'hover:border-teal-400', 'hover:bg-teal-50/40');
+                    btn.innerHTML = `
+                        <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                        <span class="flex-grow">${opt}</span>
+                    `;
+                    btn.addEventListener('click', () => lockAnswer(idx));
+                } else {
+                    btn.disabled = true;
+                    const isCorrect = idx === q.answer;
+                    const isPick = idx === selected;
+
+                    if (isCorrect) {
+                        btn.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-semibold');
+                        btn.innerHTML = `
+                            <span class="w-8 h-8 rounded-xl bg-emerald-500 text-white font-bold flex items-center justify-center shrink-0">✓</span>
+                            <span class="flex-grow">${opt}</span>
+                        `;
+                    } else if (isPick && !isCorrect) {
+                        btn.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+                        btn.innerHTML = `
+                            <span class="w-8 h-8 rounded-xl bg-rose-500 text-white font-bold flex items-center justify-center shrink-0">✕</span>
+                            <span class="flex-grow">${opt}</span>
+                        `;
+                    } else {
+                        btn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-400');
+                        btn.innerHTML = `
+                            <span class="w-8 h-8 rounded-xl bg-slate-200 text-slate-500 font-bold flex items-center justify-center shrink-0">${letters[idx]}</span>
+                            <span class="flex-grow">${opt}</span>
+                        `;
+                    }
+                }
+                optionsContainer.appendChild(btn);
+            });
+
+            if (selected !== null) {
+                const isRight = selected === q.answer;
+                feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-rose-50', 'border-rose-200');
+                if (isRight) {
+                    feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                    feedbackIcon.textContent = '🌟';
+                    feedbackTitle.textContent = 'Correct! Great job!';
+                    feedbackTitle.className = 'font-extrabold mb-1 text-emerald-800';
+                } else {
+                    feedbackBox.classList.add('bg-rose-50', 'border-rose-200');
+                    feedbackIcon.textContent = '💡';
+                    feedbackTitle.textContent = `Not quite right. Correct answer: ${letters[q.answer]}.`;
+                    feedbackTitle.className = 'font-extrabold mb-1 text-rose-800';
+                }
+                feedbackText.textContent = q.explanation;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            prevBtn.disabled = currentIndex === 0;
+            if (currentIndex === quizQuestions.length - 1) {
+                nextBtn.classList.add('hidden');
+                finishBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                finishBtn.classList.add('hidden');
+            }
+        }
+
+        function lockAnswer(idx) {
+            if (userAnswers[currentIndex] !== null) return;
+            userAnswers[currentIndex] = idx;
+            renderQuestion();
+            renderGrid();
+        }
+
+        function renderGrid() {
+            questionGrid.innerHTML = '';
+            quizQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = idx + 1;
+                btn.className = 'h-9 rounded-xl font-bold text-xs transition border';
+
+                if (idx === currentIndex) {
+                    btn.classList.add('ring-2', 'ring-teal-500', 'ring-offset-1');
+                }
+
+                const ans = userAnswers[idx];
+                if (ans === null) {
+                    btn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-600', 'hover:bg-slate-100');
+                } else if (ans === q.answer) {
+                    btn.classList.add('bg-emerald-500', 'border-emerald-600', 'text-white');
+                } else {
+                    btn.classList.add('bg-rose-500', 'border-rose-600', 'text-white');
+                }
+
+                btn.addEventListener('click', () => {
+                    currentIndex = idx;
+                    renderQuestion();
+                    renderGrid();
+                });
+
+                questionGrid.appendChild(btn);
+            });
+        }
+
+        function showResults() {
+            clearInterval(timerInterval);
+            headerTimer.classList.add('hidden');
+            headerTimer.classList.remove('flex');
+            quizActiveScreen.classList.add('hidden');
+            quizResultScreen.classList.remove('hidden');
+
+            const total = quizQuestions.length;
+            let correct = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === quizQuestions[idx].answer) correct++;
+            });
+            const wrong = total - correct;
+            const percent = Math.round((correct / total) * 100);
+            const takenSec = Math.max(0, allocatedSeconds - remainingSeconds);
+
+            document.getElementById('res-score').textContent = `${correct}/${total}`;
+            document.getElementById('res-percent').textContent = `${percent}%`;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-time').textContent = formatTime(takenSec);
+
+            const emojiEl = document.getElementById('res-emoji');
+            const badgeEl = document.getElementById('res-badge');
+            const subEl = document.getElementById('res-subtitle');
+            const who = studentName ? `${studentName}, ` : '';
+
+            if (percent >= 90) {
+                emojiEl.textContent = '🏆';
+                badgeEl.textContent = 'Animal Expert!';
+                badgeEl.className = 'inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 mb-3';
+                subEl.textContent = `Outstanding work, ${who}you mastered Chapter 7: Sorting Animals!`;
+            } else if (percent >= 75) {
+                emojiEl.textContent = '🎉';
+                badgeEl.textContent = 'Great Job!';
+                badgeEl.className = 'inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-3';
+                subEl.textContent = `Well done, ${who}you know the six animal groups really well!`;
+            } else if (percent >= 50) {
+                emojiEl.textContent = '👍';
+                badgeEl.textContent = 'Good Effort!';
+                badgeEl.className = 'inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-sky-100 text-sky-800 mb-3';
+                subEl.textContent = `Nice try, ${who}review the explanations below and try again to score even higher!`;
+            } else {
+                emojiEl.textContent = '💪';
+                badgeEl.textContent = 'Keep Practicing!';
+                badgeEl.className = 'inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-rose-100 text-rose-800 mb-3';
+                subEl.textContent = `Don't give up, ${who}check the Study Module and retake the quiz!`;
+            }
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            quizQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                const isRight = ans === q.answer;
+                const card = document.createElement('div');
+                card.className = `rounded-2xl border p-4 text-sm ${isRight ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200'}`;
+
+                const pickedText = ans !== null ? `${letters[ans]}. ${q.options[ans]}` : 'Unanswered';
+                const rightText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1.5">
+                        <span class="font-bold text-slate-900">Q${idx + 1} • ${q.emoji} ${q.topic} (${q.level})</span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold ${isRight ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'}">
+                            ${isRight ? 'Correct' : 'Wrong'}
+                        </span>
+                    </div>
+                    <p class="font-semibold text-slate-800 mb-2">${q.question}</p>
+                    <div class="space-y-1 text-xs sm:text-sm">
+                        <p><span class="font-bold text-slate-600">Your answer:</span> <span class="${isRight ? 'text-emerald-700 font-semibold' : 'text-rose-700 font-semibold'}">${pickedText}</span></p>
+                        ${!isRight ? `<p><span class="font-bold text-slate-600">Correct answer:</span> <span class="text-emerald-700 font-semibold">${rightText}</span></p>` : ''}
+                        <p class="text-slate-600 mt-1.5 bg-white/80 p-2.5 rounded-xl border border-slate-200/70"><strong>Explanation:</strong> ${q.explanation}</p>
+                    </div>
+                `;
+                reviewContainer.appendChild(card);
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event Listeners
+        startQuizBtn.addEventListener('click', startQuiz);
+        retakeBtn.addEventListener('click', startQuiz);
+
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+                renderGrid();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < quizQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+                renderGrid();
+            }
+        });
+
+        finishBtn.addEventListener('click', () => {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                modalMsg.textContent = `You still have ${unanswered} unanswered question${unanswered > 1 ? 's' : ''}. Blank questions will be marked wrong.`;
+                confirmModal.classList.remove('hidden');
+            } else {
+                showResults();
+            }
+        });
+
+        modalCancel.addEventListener('click', () => confirmModal.classList.add('hidden'));
+        modalConfirm.addEventListener('click', () => {
+            confirmModal.classList.add('hidden');
+            showResults();
+        });
+    </script>
+</body>
+</html>
